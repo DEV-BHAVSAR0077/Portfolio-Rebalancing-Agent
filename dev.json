@@ -1,0 +1,227 @@
+{
+  "group_id": "ai",
+  "version": 11,
+  "minimum_app_version": "1.0.0",
+  "pages": [
+    {
+      "page_id": "ai.train",
+      "page_name": "Train Hayley",
+      "page_type": "static",
+      "route": "/ai/train",
+      "permission": "ai.manage",
+      "module": "ai",
+      "data": {
+        "instance_id": "ai_preferences_form"
+      },
+      "meta_content": {
+        "title": "Train Hayley",
+        "description": "Teach Hayley about your business."
+      },
+      "options": {
+        "max_content_width": 820,
+        "scrollable": false
+      },
+      "widgets": [
+        {
+          "widget_id": "form_header",
+          "instance_id": "ai_preferences_header",
+          "data": {
+            "title": "Train Hayley",
+            "mobile": {
+              "back_fallback": "/dashboard"
+            }
+          },
+          "layout": {
+            "desktop": {
+              "row": 1,
+              "width": "100"
+            },
+            "mobile": {
+              "row": 1,
+              "width": "100"
+            }
+          }
+        },
+        {
+          "widget_id": "assistant_prompt",
+          "instance_id": "ai_intro",
+          "data": {
+            "message": "The more you tell me, the better I get at quoting and scheduling for you.",
+            "action_label": "Beta"
+          },
+          "layout": {
+            "desktop": {
+              "row": 2,
+              "width": "100"
+            },
+            "mobile": {
+              "row": 2,
+              "width": "100"
+            }
+          }
+        },
+        {
+          "widget_id": "form_container",
+          "instance_id": "ai_preferences",
+          "header_details": {
+            "title": "How you work",
+            "title_icon": "ai"
+          },
+          "fields": [
+            {
+              "field_id": "trade_type",
+              "type": "dropdown",
+              "label": "Primary trade",
+              "placeholder": "Select trade",
+              "options": [
+                {
+                  "value": "plumbing",
+                  "label": "Plumbing"
+                },
+                {
+                  "value": "electrical",
+                  "label": "Electrical"
+                },
+                {
+                  "value": "carpentry",
+                  "label": "Carpentry"
+                },
+                {
+                  "value": "hvac",
+                  "label": "Heating and cooling"
+                },
+                {
+                  "value": "multi",
+                  "label": "Multi-trade"
+                }
+              ],
+              "validation": [
+                {
+                  "type": "required",
+                  "message": "Select your primary trade"
+                }
+              ],
+              "layout": {
+                "desktop": {
+                  "row": 1,
+                  "width": "50"
+                },
+                "mobile": {
+                  "row": 1
+                }
+              }
+            },
+            {
+              "field_id": "callout_fee",
+              "type": "currency",
+              "label": "Standard call-out fee",
+              "validation": [
+                {
+                  "type": "min",
+                  "value": 0,
+                  "message": "Cannot be negative"
+                }
+              ],
+              "layout": {
+                "desktop": {
+                  "row": 1,
+                  "width": "50"
+                },
+                "mobile": {
+                  "row": 2
+                }
+              }
+            },
+            {
+              "field_id": "voice_enabled",
+              "type": "switch",
+              "label": "Enable voice assistant",
+              "default_value": true,
+              "layout": {
+                "desktop": {
+                  "row": 2,
+                  "width": "100"
+                },
+                "mobile": {
+                  "row": 3
+                }
+              }
+            },
+            {
+              "field_id": "tone",
+              "type": "radio",
+              "label": "How should Hayley talk to customers?",
+              "default_value": "friendly",
+              "options": [
+                {
+                  "value": "friendly",
+                  "label": "Friendly and casual"
+                },
+                {
+                  "value": "professional",
+                  "label": "Professional"
+                },
+                {
+                  "value": "brief",
+                  "label": "Short and to the point"
+                }
+              ],
+              "visible_when": {
+                "field": "voice_enabled",
+                "operator": "is_true"
+              },
+              "layout": {
+                "desktop": {
+                  "row": 3,
+                  "width": "100"
+                },
+                "mobile": {
+                  "row": 4
+                }
+              }
+            }
+          ],
+          "layout": {
+            "desktop": {
+              "row": 3,
+              "width": "100"
+            },
+            "mobile": {
+              "row": 3,
+              "width": "100"
+            }
+          },
+          "data": {}
+        },
+        {
+          "widget_id": "form_submit_action",
+          "instance_id": "ai_preferences_actions",
+          "data": {
+            "placement": "inline",
+            "actions": [
+              {
+                "action_id": "save",
+                "label": "Save preferences",
+                "type": "submit",
+                "variant": "primary"
+              }
+            ],
+            "submit_unavailable": "",
+            "success_message": "Thanks - Hayley has been updated."
+          },
+          "layout": {
+            "desktop": {
+              "row": 4,
+              "width": "100"
+            },
+            "mobile": {
+              "row": 4,
+              "width": "100"
+            }
+          }
+        }
+      ],
+      "api": []
+    }
+  ]
+}
